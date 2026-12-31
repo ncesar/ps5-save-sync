@@ -1,0 +1,5 @@
+config.json
+.env
+saves/
+__pycache__/
+.DS_Store

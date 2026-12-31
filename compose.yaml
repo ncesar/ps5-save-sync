@@ -1,0 +1,15 @@
+services:
+  ps5-save-sync:
+    build: .
+    container_name: ps5-save-sync
+    network_mode: host # FTP opens extra ports, and the PS5 address must stay visible
+    restart: unless-stopped
+    user: "${UID:-1000}:${GID:-1000}"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    environment:
+      TZ: ${TZ:-UTC}
+    volumes:
+      - ./config.json:/config.json:ro
+      - ${SAVES_DIR:-./saves}:/saves
